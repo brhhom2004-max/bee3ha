@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>بيعها | BEE3HA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7f8;color:#17212b;font-family:Arial,sans-serif}
+header{background:#101827;color:white;padding:22px 18px 28px;border-radius:0 0 25px 25px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:29px;font-weight:900;color:white}
+.logo span{color:#69d5a6}
+.tag{font-size:11px;color:#cbd5e1;border:1px solid #455064;padding:7px 10px;border-radius:20px}
+h1{font-size:27px;line-height:1.5;margin:25px 0 5px}
+.subtitle{font-size:13px;color:#cbd5e1}
+.search{width:100%;padding:15px;border:0;border-radius:13px;margin-top:20px;font-size:14px;outline:none}
+main{max-width:850px;margin:auto;padding:18px}
+.hero{background:linear-gradient(120deg,#dff7eb,#f1fbf5);border:1px solid #c7ebd8;border-radius:18px;padding:19px;margin:12px 0 24px}
+.hero h2{margin:0;font-size:19px}
+.hero p{font-size:13px;color:#52675d;line-height:1.8}
+button{border:0;background:#087f5b;color:white;padding:12px 18px;border-radius:11px;font-size:14px;font-weight:bold;cursor:pointer}
+.section{display:flex;justify-content:space-between;align-items:center;margin:23px 0 13px}
+.section h2{font-size:18px;margin:0}
+.muted{font-size:12px;color:#84909a}
+.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.category{background:white;padding:15px 5px;border:1px solid #e6ebef;border-radius:13px;text-align:center;font-size:13px;cursor:pointer}
+.category b{display:block;font-size:25px;margin-bottom:7px}
+.products{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.product{background:white;border:1px solid #e8edf1;border-radius:15px;overflow:hidden}
+.photo{height:120px;background:#eaf2ee;display:grid;place-items:center;font-size:43px}
+.info{padding:11px}
+.name{font-size:13px;font-weight:bold}
+.price{color:#087f5b;font-weight:bold;margin-top:8px;font-size:15px}
+.location{font-size:11px;color:#89939c;margin-top:7px}
+.panel{background:white;padding:17px;border-radius:16px;margin-top:15px;border:1px solid #e8edf1}
+label{display:block;font-size:13px;font-weight:bold;margin:14px 0 7px}
+input,select,textarea{width:100%;padding:13px;border:1px solid #dce3e8;border-radius:10px;font-size:14px;background:white}
+textarea{min-height:85px}
+.wide{width:100%;margin-top:17px}
+.screen{display:none}
+.screen.active{display:block}
+nav{position:sticky;bottom:0;background:white;border-top:1px solid #e8edf1;display:flex;justify-content:space-around;padding:13px 4px;max-width:850px;margin:auto}
+nav button{background:transparent;color:#65717b;padding:7px;font-size:12px}
+nav button.active{color:#087f5b}
+.notice{font-size:11px;color:#84909a;line-height:1.8}
+@media(min-width:600px){.products{grid-template-columns:repeat(3,1fr)}.categories{grid-template-columns:repeat(5,1fr)}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="top">
+  <div class="logo">بيعها<span>.</span></div>
+  <div class="tag">BEE3HA · MARKETPLACE</div>
+ </div>
+ <h1>كل شيء للبيع،<br>بخطوات أسهل.</h1>
+ <div class="subtitle">سوقك العربي يجمع البائع والمشتري.</div>
+ <input class="search" id="search" placeholder="🔍 ابحث عن منتج..." oninput="renderProducts()">
+</header>
+
+<main>
+<section id="home" class="screen active">
+ <div class="hero">
+  <h2>عندك شيء بدك تبيعه؟ ✨</h2>
+  <p>أضف إعلانك بسهولة واعرض منتجاتك أمام المشترين.</p>
+  <button onclick="show('create')">＋ أضف إعلانك الآن</button>
+ </div>
+
+ <div class="section"><h2>تصفح الأقسام</h2><span class="muted">اكتشف المنتجات</span></div>
+ <div class="categories">
+  <div class="category" onclick="filterCat('إلكترونيات')"><b>📱</b>إلكترونيات</div>
+  <div class="category" onclick="filterCat('سيارات')"><b>🚗</b>سيارات</div>
+  <div class="category" onclick="filterCat('منزل')"><b>🏠</b>المنزل</div>
+  <div class="category" onclick="filterCat('أزياء')"><b>👕</b>أزياء</div>
+  <div class="category" onclick="filterCat('ألعاب')"><b>🎮</b>ألعاب</div>
+ </div>
+
+ <div class="section">
+  <h2>أحدث الإعلانات</h2>
+  <span class="muted" id="count">منتجات مميزة</span>
+ </div>
+ <div class="products" id="products"></div>
+</section>
+
+<section id="create" class="screen">
+ <div class="section"><h2>إضافة إعلان جديد</h2></div>
+ <div class="panel">
+  <form id="adForm">
+   <label>اسم المنتج</label>
+   <input id="name" required placeholder="مثلاً: هاتف سامسونج">
+   <label>السعر</label>
+   <input id="price" type="number" min="0" required placeholder="السعر">
+   <label>العملة</label>
+   <select id="currency">
+    <option>دينار أردني</option>
+    <option>ريال سعودي</option>
+    <option>درهم إماراتي</option>
+    <option>جنيه مصري</option>
+    <option>دولار أمريكي</option>
+   </select>
+   <label>القسم</label>
+   <select id="category">
+    <option>إلكترونيات</option>
+    <option>سيارات</option>
+    <option>منزل</option>
+    <option>أزياء</option>
+    <option>ألعاب</option>
+    <option>أخرى</option>
+   </select>
+   <label>الدولة والمدينة</label>
+   <input id="place" placeholder="مثلاً: الأردن - عمان">
+   <label>تفاصيل المنتج</label>
+   <textarea id="details" placeholder="اكتب تفاصيل المنتج وحالته..."></textarea>
+   <button class="wide" type="submit">نشر الإعلان التجريبي</button>
+   <p class="notice">هذه نسخة تجريبية. الإعلانات تحفظ على هذا الجهاز فقط.</p>
+  </form>
+ </div>
+</section>
+
+<section id="ads" class="screen">
+ <div class="section"><h2>إعلاناتي</h2></div>
+ <div class="panel">
+  <p>إعلاناتك التي أضفتها على هذا الجهاز ستظهر هنا.</p>
+  <button onclick="show('create')">＋ أضف إعلاناً</button>
+ </div>
+</section>
+
+<section id="account" class="screen">
+ <div class="section"><h2>حسابي</h2></div>
+ <div class="panel">
+  <h3>مرحباً بك في بيعها 👋</h3>
+  <p>منصة BEE3HA للبيع والشراء.</p>
+  <p class="notice">سيتم تطوير تسجيل الحسابات والملفات الشخصية في المرحلة القادمة.</p>
+ </div>
+</section>
+</main>
+
+<nav>
+ <button class="active" onclick="show('home',this)">⌂ الرئيسية</button>
+ <button onclick="show('create',this)">＋ أضف إعلان</button>
+ <button onclick="show('ads',this)">▤ إعلاناتي</button>
+ <button onclick="show('account',this)">◉ حسابي</button>
+</nav>
+
+<script>
+let products=[
+{name:'هاتف ذكي بحالة ممتازة',price:'120',currency:'دينار أردني',place:'عمان - الأردن',category:'إلكترونيات',emoji:'📱'},
+{name:'ساعة أنيقة',price:'35',currency:'دينار أردني',place:'إربد - الأردن',category:'أزياء',emoji:'⌚'},
+{name:'أريكة منزلية',price:'180',currency:'دينار أردني',place:'عمان - الأردن',category:'منزل',emoji:'🛋️'},
+{name:'سيارة مستعملة',price:'6500',currency:'دينار أردني',place:'الزرقاء - الأردن',category:'سيارات',emoji:'🚗'}
+];
+
+try{
+ const saved=JSON.parse(localStorage.getItem('bee3ha_ads')||'[]');
+ products=[...saved,...products];
+}catch(e){}
+
+function renderProducts(){
+ const q=document.getElementById('search').value.trim().toLowerCase();
+ const filtered=products.filter(p=>p.name.toLowerCase().includes(q)||p.category.toLowerCase().includes(q));
+ document.getElementById('products').innerHTML=filtered.map(p=>`
+ <div class="product">
+  <div class="photo">${p.emoji||'📦'}</div>
+  <div class="info">
+   <div class="name">${escapeHTML(p.name)}</div>
+   <div class="price">${escapeHTML(p.price)} ${escapeHTML(p.currency)}</div>
+   <div class="location">${escapeHTML(p.place||'')}</div>
+  </div>
+ </div>`).join('');
+ document.getElementById('count').textContent=filtered.length+' إعلان';
+}
+
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function filterCat(cat){
+ document.getElementById('search').value=cat;
+ show('home');
+ renderProducts();
+}
+
+function show(id,btn){
+ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ if(btn)btn.classList.add('active');
+ window.scrollTo(0,0);
+}
+
+document.getElementById('adForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ const ad={
+ name:document.getElementById('name').value.trim(),
+ price:document.getElementById('price').value,
+ currency:document.getElementById('currency').value,
+ category:document.getElementById('category').value,
+ place:document.getElementById('place').value.trim(),
+ details:document.getElementById('details').value.trim(),
+ emoji:'📦'
+ };
+ products.unshift(ad);
+ try{
+  let saved=JSON.parse(localStorage.getItem('bee3ha_ads')||'[]');
+  saved.unshift(ad);
+  localStorage.setItem('bee3ha_ads',JSON.stringify(saved));
+ }catch(err){}
+ this.reset();
+ document.getElementById('search').value='';
+ renderProducts();
+ show('home');
+ alert('تمت إضافة إعلانك التجريبي بنجاح!');
+});
+
+renderProducts();
+</script>
+</body>
+</html>
