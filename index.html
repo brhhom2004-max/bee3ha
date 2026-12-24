@@ -217,5 +217,15 @@ document.getElementById('adForm').addEventListener('submit',function(e){
 
 renderProducts();
 </script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const BEE3HA_SUPABASE_URL = 'https://cgxxffkizmhjtcryukvb.supabase.co';
+  const BEE3HA_SUPABASE_KEY = 'sb_publishable_ds2VnwS_Dfc7uCKeTqTPlA_BEucijBG';
+
+  const bee3haSupabase = window.supabase.createClient(
+    BEE3HA_SUPABASE_URL,
+    BEE3HA_SUPABASE_KEY
+  );
+</script>
 </body>
 </html>
