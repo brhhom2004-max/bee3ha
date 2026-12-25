@@ -227,5 +227,18 @@ renderProducts();
     BEE3HA_SUPABASE_KEY
   );
 </script>
+<script>
+(async function () {
+  try {
+    const { data, error } = await bee3haSupabase.auth.getSession();
+
+    if (error) throw error;
+
+    console.log("BEE3HA Supabase connected successfully");
+  } catch (error) {
+    console.error("BEE3HA Supabase connection error:", error.message);
+  }
+})();
+</script>
 </body>
 </html>
