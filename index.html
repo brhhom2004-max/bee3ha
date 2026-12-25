@@ -240,5 +240,50 @@ renderProducts();
   }
 })();
 </script>
+<section id="bee3ha-auth" style="max-width:500px;margin:25px auto;padding:22px;background:white;border-radius:18px;text-align:right;direction:rtl">
+  <h2>إنشاء حساب في بيعها</h2>
+  <input id="bee3ha-email" type="email" placeholder="البريد الإلكتروني" style="width:100%;padding:14px;margin:8px 0">
+  <input id="bee3ha-password" type="password" placeholder="كلمة المرور" style="width:100%;padding:14px;margin:8px 0">
+  <button onclick="bee3haSignup()" style="padding:13px 22px;background:#087f5b;color:white;border:0;border-radius:10px">إنشاء حساب</button>
+  <button onclick="bee3haLogin()" style="padding:13px 22px;background:#101827;color:white;border:0;border-radius:10px">تسجيل الدخول</button>
+  <p id="bee3ha-auth-message"></p>
+</section>
+
+<script>
+async function bee3haSignup() {
+  const email = document.getElementById('bee3ha-email').value.trim();
+  const password = document.getElementById('bee3ha-password').value;
+  const message = document.getElementById('bee3ha-auth-message');
+
+  if (!email || password.length < 6) {
+    message.textContent = 'أدخل البريد وكلمة مرور من 6 أحرف على الأقل';
+    return;
+  }
+
+  const { data, error } = await bee3haSupabase.auth.signUp({
+    email,
+    password
+  });
+
+  message.textContent = error
+    ? error.message
+    : 'تم إنشاء الحساب. افحص بريدك الإلكتروني لتأكيد الحساب.';
+}
+
+async function bee3haLogin() {
+  const email = document.getElementById('bee3ha-email').value.trim();
+  const password = document.getElementById('bee3ha-password').value;
+  const message = document.getElementById('bee3ha-auth-message');
+
+  const { data, error } = await bee3haSupabase.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  message.textContent = error
+    ? error.message
+    : 'تم تسجيل الدخول بنجاح!';
+}
+</script>
 </body>
 </html>
